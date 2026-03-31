@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Shelf Specialty Grill | Premium Mobile Catering</title>
+  <meta name="description" content="Top Shelf Specialty Grill — Premium mobile catering for events. We bring the fire-grilled experience to you. Book your event today." />
+
+  <!-- Google Fonts: Barlow Condensed for headers, DM Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --black:       #080808;
+      --char-deep:   #111111;
+      --char-mid:    #1a1a1a;
+      --char-light:  #242424;
+      --ember:       #ff6b1a;
+      --ember-hot:   #ff8c00;
+      --ember-glow:  #ffb347;
+      --ember-dim:   #c94800;
+      --steel:       #8b8b8b;
+      --smoke:       #3a3a3a;
+      --white:       #f5f0ea;
+      --white-soft:  #c8bfb0;
+      --gold:        #d4a853;
+      --gold-light:  #f0c060;
+      --glass-bg:    rgba(255,255,255,0.04);
+      --glass-border:rgba(255,255,255,0.08);
+      --nav-h:       72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--char-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--ember-dim); border-radius: 3px; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .h-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 0.92;
+    }
+    .h-section {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .label-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ember);
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .container-wide {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-pad {
+      padding: 100px 0;
+    }
+    .text-ember { color: var(--ember); }
+    .text-gold  { color: var(--gold); }
+    .text-steel { color: var(--steel); }
+
+    /* Fade-in animation (triggered by IntersectionObserver) */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.72s cubic-bezier(.22,1,.36,1), transform 0.72s cubic-bezier(.22,1,.36,1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+    .fade-up.delay-5 { transition-delay: 0.5s; }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--ember-dim), transparent);
+      opacity: 0.4;
+    }
+
+    /* ============================================================
+       EMBER CANVAS (animated background)
+    ============================================================ */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.scrolled {
+      background: rgba(8,8,8,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: var(--glass-border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-main {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .nav-logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ember);
+      font-weight: 600;
+    }
+    .nav-flame {
+      display: inline-block;
+      font-size: 1.1rem;
+      margin-right: 6px;
+      animation: flicker 2.4s ease-in-out infinite;
+    }
+    @keyframes flicker {
+      0%,100% { opacity:1; transform: scale(1) rotate(-3deg); }
+      25%      { opacity:.8; transform: scale(0.95) rotate(2deg); }
+      50%      { opacity:1; transform: scale(1.05) rotate(-1deg); }
+      75%      { opacity:.9; transform: scale(0.98) rotate(3deg); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-soft);
+      position: relative;
+      transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--ember);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(8,8,8,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 24px;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 999;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-mobile.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .nav-mobile a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white-soft);
+      transition: color 0.2s;
+    }
+    .nav-mobile a:hover { color: var(--ember); }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.06);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-fire {
+      background: linear-gradient(135deg, var(--ember-dim) 0%, var(--ember) 60%, var(--ember-hot) 100%);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255,107,26,0.35), 0 4px 20px rgba(255,107,26,0.2);
+    }
+    .btn-fire:hover {
+      box-shadow: 0 0 32px rgba(255,107,26,0.55), 0 6px 28px rgba(255,107,26,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover {
+      border-color: var(--ember);
+      color: var(--ember);
+      box-shadow: 0 0 16px rgba(255,107,26,0.2);
+    }
+
+    .btn-ghost {
+      background: var(--glass-bg);
+      color: var(--white-soft);
+      border: 1px solid var(--glass-border);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,107,26,0.1);
+      border-color: rgba(255,107,26,0.3);
+      color: var(--ember);
+    }
+
+    .btn-lg {
+      padding: 16px 38px;
+      font-size: 0.88rem;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 120%, rgba(201,72,0,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(255,107,26,0.07) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(8,8,8,0) 0%, rgba(8,8,8,0.6) 100%);
+      z-index: 1;
+    }
+    .hero-img-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      filter: saturate(0.4) sepia(0.3);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: var(--nav-h);
+      width: 100%;
+    }
+    .hero-inner {
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--ember);
+    }
+
+    .hero-title {
+      font-size: clamp(4rem, 11vw, 9rem);
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+    .hero-title .line-accent {
+      background: linear-gradient(90deg, var(--ember), var(--ember-glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--white-soft);
+      max-width: 520px;
+      margin-bottom: 44px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--steel);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-arrow {
+      width: 1px; height: 40px;
+      background: linear-gradient(180deg, var(--ember) 0%, transparent 100%);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(0.3); opacity: 0.2; transform-origin: top; }
+    }
+
+    /* Stats bar */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--glass-border);
+      border: 1px solid var(--glass-border);
+      margin-top: 80px;
+      max-width: 600px;
+    }
+    .hero-stat {
+      background: rgba(8,8,8,0.7);
+      padding: 20px 28px;
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: var(--ember);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about {
+      position: relative;
+      z-index: 1;
+      background: var(--char-deep);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-stack {
+      position: relative;
+      aspect-ratio: 4/5;
+    }
+    .about-img-main {
+      width: 100%; height: 100%;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .about-img-main img {
+      width: 100%; height: 100%;
+      filter: saturate(0.7);
+      transition: filter 0.4s;
+    }
+    .about-img-main:hover img { filter: saturate(1); }
+    .about-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ember-dim), var(--ember-hot));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      box-shadow: 0 0 40px rgba(255,107,26,0.4);
+      animation: spin-slow 12s linear infinite;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .about-badge-inner { animation: spin-slow 12s linear infinite reverse; }
+
+    .about-text .label-tag { margin-bottom: 16px; display: block; }
+    .about-heading { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 24px; line-height: 1; }
+    .about-body {
+      color: var(--white-soft);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 36px;
+    }
+    .about-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .pillar-icon {
+      width: 38px; height: 38px;
+      flex-shrink: 0;
+      border-radius: 2px;
+      background: rgba(255,107,26,0.1);
+      border: 1px solid rgba(255,107,26,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .pillar-text strong {
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: block;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .pillar-text span {
+      font-size: 0.82rem;
+      color: var(--steel);
+    }
+
+    /* ============================================================
+       MENU SECTION
+    ============================================================ */
+    #menu {
+      position: relative;
+      z-index: 1;
+      background: var(--black);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .menu-heading { font-size: clamp(2.4rem, 6vw, 5rem); margin-bottom: 16px; }
+    .menu-sub {
+      color: var(--white-soft);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+      border: 1px solid var(--glass-border);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .menu-tab {
+      padding: 11px 26px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: var(--steel);
+      transition: all 0.25s;
+      position: relative;
+    }
+    .menu-tab.active {
+      background: var(--ember);
+      color: #fff;
+    }
+    .menu-tab:not(.active):hover { color: var(--white); }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px;
+    }
+    .menu-card {
+      background: var(--char-mid);
+      border: 1px solid var(--glass-border);
+      padding: 28px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: linear-gradient(180deg, var(--ember), var(--ember-dim));
+      transition: height 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .menu-card:hover::before { height: 100%; }
+    .menu-card:hover {
+      border-color: rgba(255,107,26,0.3);
+      transform: translateY(-3px);
+    }
+    .menu-card-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .menu-card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: var(--steel);
+      line-height: 1.5;
+    }
+    .menu-card-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember);
+      padding: 4px 10px;
+      border: 1px solid rgba(255,107,26,0.25);
+      border-radius: 1px;
+    }
+
+    .menu-custom-note {
+      text-align: center;
+      margin-top: 52px;
+      padding: 32px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+    }
+    .menu-custom-note p {
+      font-size: 1.05rem;
+      color: var(--white-soft);
+      margin-bottom: 20px;
+    }
+    .menu-custom-note .label-tag { display: block; margin-bottom: 10px; }
+
+    /* ============================================================
+       EVENTS SECTION
+    ============================================================ */
+    #events {
+      position: relative;
+      z-index: 1;
+      background: var(--char-deep);
+    }
+    .events-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .events-heading { font-size: clamp(2.4rem, 6vw, 5rem); margin-bottom: 16px; }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .event-card {
+      background: var(--char-light);
+      border: 1px solid var(--glass-border);
+      padding: 36px 24px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .event-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(255,107,26,0.06));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .event-card:hover { border-color: rgba(255,107,26,0.4); transform: translateY(-4px); }
+    .event-card:hover::after { opacity: 1; }
+    .event-card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .event-card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .event-card-desc {
+      font-size: 0.78rem;
+      color: var(--steel);
+    }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why {
+      position: relative;
+      z-index: 1;
+      background: var(--black);
+      overflow: hidden;
+    }
+    .why-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255,107,26,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-text .label-tag { margin-bottom: 16px; display: block; }
+    .why-heading { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 24px; line-height: 1; }
+    .why-body { color: var(--white-soft); font-size: 1rem; line-height: 1.75; margin-bottom: 36px; }
+
+    .why-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .why-feature {
+      background: var(--char-mid);
+      border: 1px solid var(--glass-border);
+      padding: 24px 20px;
+      transition: border-color 0.3s;
+    }
+    .why-feature:hover { border-color: rgba(255,107,26,0.3); }
+    .why-feature-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.8rem;
+      color: rgba(255,107,26,0.2);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .why-feature-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .why-feature-desc {
+      font-size: 0.78rem;
+      color: var(--steel);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #gallery {
+      position: relative;
+      z-index: 1;
+      background: var(--char-deep);
+    }
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .gallery-heading { font-size: clamp(2.4rem, 6vw, 5rem); margin-bottom: 16px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 4px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      background: var(--smoke);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.6) brightness(0.85);
+      transition: transform 0.6s cubic-bezier(.22,1,.36,1), filter 0.5s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.07);
+      filter: saturate(1) brightness(1);
+    }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(8,8,8,0.7) 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-caption {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .g1 { grid-column: span 5; grid-row: span 2; aspect-ratio: auto; min-height: 320px; }
+    .g2 { grid-column: span 4; min-height: 160px; }
+    .g3 { grid-column: span 3; min-height: 160px; }
+    .g4 { grid-column: span 4; min-height: 160px; }
+    .g5 { grid-column: span 3; min-height: 160px; }
+    .g6 { grid-column: span 6; min-height: 220px; }
+    .g7 { grid-column: span 6; min-height: 220px; }
+
+    /* ============================================================
+       CONTACT / BOOKING
+    ============================================================ */
+    #contact {
+      position: relative;
+      z-index: 1;
+      background: var(--black);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info .label-tag { margin-bottom: 16px; display: block; }
+    .contact-heading { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 20px; line-height: 1; }
+    .contact-tagline { color: var(--white-soft); font-size: 1rem; line-height: 1.7; margin-bottom: 40px; }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .detail-icon {
+      width: 42px; height: 42px;
+      border-radius: 2px;
+      border: 1px solid rgba(255,107,26,0.25);
+      background: rgba(255,107,26,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .detail-info small {
+      display: block;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 2px;
+    }
+    .detail-info span {
+      font-size: 0.9rem;
+      color: var(--white-soft);
+    }
+
+    /* Form */
+    .booking-form {
+      background: var(--char-mid);
+      border: 1px solid var(--glass-border);
+      padding: 44px 40px;
+    }
+    .form-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 32px;
+      color: var(--white);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .form-group.full { grid-column: span 2; }
+    label.form-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .form-input, .form-select, .form-textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      padding: 12px 14px;
+      border-radius: 1px;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+      width: 100%;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--smoke); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--ember);
+      background: rgba(255,107,26,0.04);
+    }
+    .form-input.error, .form-select.error, .form-textarea.error {
+      border-color: #e74c3c;
+    }
+    .form-select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff6b1a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+    .form-select option { background: var(--char-mid); color: var(--white); }
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+    .form-error-msg {
+      font-size: 0.72rem;
+      color: #e74c3c;
+      display: none;
+    }
+    .form-error-msg.show { display: block; }
+
+    .form-privacy {
+      font-size: 0.72rem;
+      color: var(--steel);
+      line-height: 1.5;
+      margin: 16px 0 24px;
+      padding: 12px;
+      background: rgba(255,255,255,0.02);
+      border-left: 2px solid var(--ember-dim);
+    }
+    .form-privacy span { color: var(--ember); }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px;
+      background: rgba(255,107,26,0.06);
+      border: 1px solid rgba(255,107,26,0.2);
+    }
+    .form-success.show { display: block; }
+    .form-success h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 8px;
+    }
+    .form-success p { color: var(--white-soft); font-size: 0.9rem; }
+
+    /* Honeypot (anti-spam) */
+    .honeypot { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      position: relative;
+      z-index: 1;
+      background: var(--char-deep);
+      border-top: 1px solid var(--glass-border);
+      padding: 60px 0 32px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 52px;
+    }
+    .footer-brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .footer-brand-name span { color: var(--ember); }
+    .footer-brand-desc {
+      color: var(--steel);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      max-width: 280px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ember);
+      margin-bottom: 18px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--steel);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid var(--glass-border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 0.76rem;
+      color: var(--smoke);
+    }
+    .footer-tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ember-dim);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .about-grid  { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { order: -1; max-width: 420px; margin: 0 auto; }
+      .why-inner   { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid{ grid-template-columns: 1fr; gap: 48px; }
+      .footer-inner{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-h: 64px; }
+      .section-pad { padding: 72px 0; }
+
+      .nav-links, .nav-cta { display: none; }
+      .nav-burger { display: flex; }
+
+      .hero-stats { grid-template-columns: repeat(3, 1fr); }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .g1 { grid-column: span 2; min-height: 200px; }
+      .g2,.g3,.g4,.g5 { grid-column: span 1; min-height: 140px; }
+      .g6,.g7 { grid-column: span 2; min-height: 160px; }
+
+      .form-row { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+
+      .booking-form { padding: 28px 20px; }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .why-features { grid-template-columns: 1fr; }
+      .hero-stats { max-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .events-grid { grid-template-columns: 1fr 1fr; }
+      .menu-tabs { flex-wrap: wrap; width: 100%; }
+      .menu-tab { flex: 1; text-align: center; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     EMBER PARTICLE CANVAS
+============================================================ -->
+<canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Top Shelf Specialty Grill - Home">
+      <span class="nav-logo-main">
+        <span class="nav-flame" aria-hidden="true">🔥</span>Top Shelf
+      </span>
+      <span class="nav-logo-sub">Specialty Grill</span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-fire">Book Your Event</a>
+    </div>
+
+    <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <a href="#about"   onclick="closeMobileMenu()">About</a>
+    <a href="#menu"    onclick="closeMobileMenu()">Menu</a>
+    <a href="#events"  onclick="closeMobileMenu()">Events</a>
+    <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    <a href="#contact" class="btn btn-fire" onclick="closeMobileMenu()" style="width:100%;justify-content:center;">Book Your Event</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-img-wrap">
+    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&q=70"
+         alt="Grill with sizzling food" loading="eager" />
+  </div>
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-eyebrow fade-up">
+          <div class="hero-eyebrow-line" aria-hidden="true"></div>
+          <span class="label-tag">Mobile Catering · Fire-Grilled On-Site</span>
+        </div>
+
+        <h1 class="h-display hero-title fade-up delay-1">
+          Top Shelf<br />
+          <span class="line-accent">Specialty</span><br />
+          Grill
+        </h1>
+
+        <p class="hero-tagline fade-up delay-2">
+          Premium catering. Extraordinary flavor. We bring the live-fire experience directly to your event — cooked fresh, served hot, remembered forever.
+        </p>
+
+        <div class="hero-actions fade-up delay-3">
+          <a href="#contact" class="btn btn-fire btn-lg">Book Your Event</a>
+          <a href="#contact" class="btn btn-outline btn-lg">Get a Quote</a>
+        </div>
+
+        <div class="hero-stats fade-up delay-4">
+          <div class="hero-stat">
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Events Served</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">10+</div>
+            <div class="hero-stat-label">Years Grilling</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Made Fresh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about" class="section-pad" aria-label="About">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="about-img-stack">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=70"
+                 alt="Chef grilling at an event" loading="lazy" />
+          </div>
+          <div class="about-badge" aria-hidden="true">
+            <div class="about-badge-inner">🔥<br />Fire&nbsp;Fresh</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <span class="label-tag fade-up">Our Story</span>
+        <h2 class="h-section about-heading fade-up delay-1">We Don't<br /><span class="text-ember">Just Cater.</span><br />We Perform.</h2>
+        <p class="about-body fade-up delay-2">
+          Top Shelf Specialty Grill is a premium mobile catering company built for people who refuse to settle for ordinary. We roll up to your event with a full live-fire grill setup, expert pitmasters, and a menu crafted for maximum impact.
+        </p>
+        <p class="about-body fade-up delay-2">
+          Whether it's 20 guests or 2,000, we deliver the same obsessive commitment to quality. Every item is cooked to order, right in front of your guests — because that's the show, and the food is the star.
+        </p>
+
+        <div class="about-pillars fade-up delay-3">
+          <div class="about-pillar">
+            <div class="pillar-icon" aria-hidden="true">🏆</div>
+            <div class="pillar-text">
+              <strong>Premium Quality</strong>
+              <span>Top-grade proteins and fresh ingredients. No shortcuts, ever.</span>
+            </div>
+          </div>
+          <div class="about-pillar">
+            <div class="pillar-icon" aria-hidden="true">⚡</div>
+            <div class="pillar-text">
+              <strong>Fast Setup</strong>
+              <span>We arrive early and are ready when your guests are.</span>
+            </div>
+          </div>
+          <div class="about-pillar">
+            <div class="pillar-icon" aria-hidden="true">🎯</div>
+            <div class="pillar-text">
+              <strong>Custom Menus</strong>
+              <span>Every event is unique. Your menu should be too.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================
+     MENU
+============================================================ -->
+<section id="menu" class="section-pad" aria-label="Menu">
+  <div class="container">
+    <div class="menu-header">
+      <span class="label-tag fade-up">What We Serve</span>
+      <h2 class="h-section menu-heading fade-up delay-1">The Menu</h2>
+      <p class="menu-sub fade-up delay-2">Made-to-order, cooked on-site. Pick a category and discover what's hitting the grill at your event.</p>
+    </div>
+
+    <div class="menu-tabs fade-up" role="tablist" aria-label="Menu categories">
+      <button class="menu-tab active" data-tab="classic" role="tab" aria-selected="true">Classic Cookout</button>
+      <button class="menu-tab" data-tab="bbq"     role="tab" aria-selected="false">BBQ Favorites</button>
+      <button class="menu-tab" data-tab="special" role="tab" aria-selected="false">Specialty Items</button>
+    </div>
+
+    <!-- Classic Cookout -->
+    <div class="menu-panel active" id="tab-classic" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-card fade-up">
+          <span class="menu-card-icon" aria-hidden="true">🍔</span>
+          <div class="menu-card-name">Smash Burger</div>
+          <div class="menu-card-desc">Double smash patties with melted American cheese, caramelized onions, and house sauce on a brioche bun.</div>
+          <span class="menu-card-tag">Crowd Favorite</span>
+        </div>
+        <div class="menu-card fade-up delay-1">
+          <span class="menu-card-icon" aria-hidden="true">🌭</span>
+          <div class="menu-card-name">Grilled Hot Dog</div>
+          <div class="menu-card-desc">All-beef frank charred to perfection. Topped with your choice of classic or specialty fixings.</div>
+          <span class="menu-card-tag">Classic</span>
+        </div>
+        <div class="menu-card fade-up delay-2">
+          <span class="menu-card-icon" aria-hidden="true">🍟</span>
+          <div class="menu-card-name">Seasoned Fries</div>
+          <div class="menu-card-desc">Crispy fries tossed in Top Shelf house seasoning blend. Add cheese sauce or dipping options.</div>
+          <span class="menu-card-tag">Side</span>
+        </div>
+        <div class="menu-card fade-up delay-3">
+          <span class="menu-card-icon" aria-hidden="true">🧅</span>
+          <div class="menu-card-name">Onion Rings</div>
+          <div class="menu-card-desc">Thick-cut, golden-battered rings with crispy crunch. Served with house dipping sauce.</div>
+          <span class="menu-card-tag">Side</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BBQ Favorites -->
+    <div class="menu-panel" id="tab-bbq" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-card fade-up">
+          <span class="menu-card-icon" aria-hidden="true">🥩</span>
+          <div class="menu-card-name">Texas Brisket</div>
+          <div class="menu-card-desc">Low-and-slow smoked brisket with a peppercorn bark. Sliced thick, served with pickles and white bread.</div>
+          <span class="menu-card-tag">Pitmaster's Pick</span>
+        </div>
+        <div class="menu-card fade-up delay-1">
+          <span class="menu-card-icon" aria-hidden="true">🐷</span>
+          <div class="menu-card-name">Pulled Pork</div>
+          <div class="menu-card-desc">Slow-smoked pork shoulder pulled to tender perfection. Topped with house vinegar slaw.</div>
+          <span class="menu-card-tag">BBQ Classic</span>
+        </div>
+        <div class="menu-card fade-up delay-2">
+          <span class="menu-card-icon" aria-hidden="true">🍗</span>
+          <div class="menu-card-name">Grilled Chicken</div>
+          <div class="menu-card-desc">Marinated thighs or breasts, grilled over open flame. Choice of BBQ glaze, lemon herb, or spicy rub.</div>
+          <span class="menu-card-tag">Versatile</span>
+        </div>
+        <div class="menu-card fade-up delay-3">
+          <span class="menu-card-icon" aria-hidden="true">🌽</span>
+          <div class="menu-card-name">Elote Corn</div>
+          <div class="menu-card-desc">Char-grilled corn on the cob brushed with cotija, chili lime butter, and cilantro.</div>
+          <span class="menu-card-tag">Fan Favorite</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specialty Items -->
+    <div class="menu-panel" id="tab-special" role="tabpanel">
+      <div class="menu-grid">
+        <div class="menu-card fade-up">
+          <span class="menu-card-icon" aria-hidden="true">🥩</span>
+          <div class="menu-card-name">Cheesesteak</div>
+          <div class="menu-card-desc">Shaved ribeye on a hoagie roll with provolone or whiz, grilled peppers and onions. Philly-style done right.</div>
+          <span class="menu-card-tag">Specialty</span>
+        </div>
+        <div class="menu-card fade-up delay-1">
+          <span class="menu-card-icon" aria-hidden="true">🌶️</span>
+          <div class="menu-card-name">Sausage & Peppers</div>
+          <div class="menu-card-desc">Grilled Italian sausage links with fire-roasted bell peppers and onions. Served in a hoagie or over rice.</div>
+          <span class="menu-card-tag">Specialty</span>
+        </div>
+        <div class="menu-card fade-up delay-2">
+          <span class="menu-card-icon" aria-hidden="true">🔥</span>
+          <div class="menu-card-name">Smoke Stack Plate</div>
+          <div class="menu-card-desc">A combo plate of brisket, pulled pork, and sausage with two sides. The full pitmaster experience.</div>
+          <span class="menu-card-tag">The Works</span>
+        </div>
+        <div class="menu-card fade-up delay-3">
+          <span class="menu-card-icon" aria-hidden="true">⭐</span>
+          <div class="menu-card-name">Custom Creation</div>
+          <div class="menu-card-desc">Work with our team to build a signature item exclusive to your event. Fully custom, fully yours.</div>
+          <span class="menu-card-tag">Premium</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-custom-note fade-up">
+      <span class="label-tag">Custom Menus Available</span>
+      <p>Every event is different. We'll work with you to design a custom menu that fits your theme, headcount, and budget — from intimate backyard parties to large-scale corporate events.</p>
+      <a href="#contact" class="btn btn-fire">Discuss Your Menu</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================
+     EVENTS
+============================================================ -->
+<section id="events" class="section-pad" aria-label="Events we cater">
+  <div class="container">
+    <div class="events-header">
+      <span class="label-tag fade-up">We Go Everywhere</span>
+      <h2 class="h-section events-heading fade-up delay-1">Events We Cater</h2>
+      <p style="color:var(--white-soft);max-width:440px;margin:0 auto;" class="fade-up delay-2">From intimate backyard gatherings to massive corporate blowouts — if there's a crowd, we'll feed it right.</p>
+    </div>
+
+    <div class="events-grid">
+      <div class="event-card fade-up">
+        <span class="event-card-icon" aria-hidden="true">🎉</span>
+        <div class="event-card-name">Private Parties</div>
+        <div class="event-card-desc">Backyard BBQs, birthday bashes, and everything in between.</div>
+      </div>
+      <div class="event-card fade-up delay-1">
+        <span class="event-card-icon" aria-hidden="true">🏢</span>
+        <div class="event-card-name">Corporate Events</div>
+        <div class="event-card-desc">Team lunches, company picnics, and client appreciation days.</div>
+      </div>
+      <div class="event-card fade-up delay-2">
+        <span class="event-card-icon" aria-hidden="true">💍</span>
+        <div class="event-card-name">Weddings</div>
+        <div class="event-card-desc">Rehearsal dinners, receptions, and late-night grilled bites.</div>
+      </div>
+      <div class="event-card fade-up delay-3">
+        <span class="event-card-icon" aria-hidden="true">🏈</span>
+        <div class="event-card-name">Tailgates</div>
+        <div class="event-card-desc">Pre-game feeds, sports watch parties, stadium parking lots.</div>
+      </div>
+      <div class="event-card fade-up delay-4">
+        <span class="event-card-icon" aria-hidden="true">🎂</span>
+        <div class="event-card-name">Birthdays</div>
+        <div class="event-card-desc">Make any milestone unforgettable with a live-fire cookout.</div>
+      </div>
+      <div class="event-card fade-up delay-1">
+        <span class="event-card-icon" aria-hidden="true">🎓</span>
+        <div class="event-card-name">Graduations</div>
+        <div class="event-card-desc">Celebrate the big achievement with a spread they'll talk about.</div>
+      </div>
+      <div class="event-card fade-up delay-2">
+        <span class="event-card-icon" aria-hidden="true">🎪</span>
+        <div class="event-card-name">Festivals</div>
+        <div class="event-card-desc">Block parties, street fairs, music festivals, and pop-ups.</div>
+      </div>
+      <div class="event-card fade-up delay-3">
+        <span class="event-card-icon" aria-hidden="true">🤝</span>
+        <div class="event-card-name">Any Gathering</div>
+        <div class="event-card-desc">If people are there, the grill should be too. Just reach out.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section id="why" class="section-pad" aria-label="Why choose us">
+  <div class="why-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-text">
+        <span class="label-tag fade-up">The Difference</span>
+        <h2 class="h-section why-heading fade-up delay-1">Why Top<br /><span class="text-ember">Shelf?</span></h2>
+        <p class="why-body fade-up delay-2">We're not your average catering company. We're a live-fire culinary experience that happens to show up at your event. Here's what sets us apart from everything else you've tried.</p>
+        <a href="#contact" class="btn btn-fire fade-up delay-3">Get a Free Quote</a>
+      </div>
+
+      <div class="why-features">
+        <div class="why-feature fade-up">
+          <div class="why-feature-num">01</div>
+          <div class="why-feature-title">On-Site Live Fire</div>
+          <div class="why-feature-desc">Your guests watch the cooking happen. It's a show as much as a meal.</div>
+        </div>
+        <div class="why-feature fade-up delay-1">
+          <div class="why-feature-num">02</div>
+          <div class="why-feature-title">Made to Order</div>
+          <div class="why-feature-desc">Nothing sits under a heat lamp. Every plate is grilled fresh when ordered.</div>
+        </div>
+        <div class="why-feature fade-up delay-2">
+          <div class="why-feature-num">03</div>
+          <div class="why-feature-title">Custom Menus</div>
+          <div class="why-feature-desc">We design menus around your event, your guests, and your vision.</div>
+        </div>
+        <div class="why-feature fade-up delay-3">
+          <div class="why-feature-num">04</div>
+          <div class="why-feature-title">Fast Setup</div>
+          <div class="why-feature-desc">We're fully operational before your first guest arrives. Always.</div>
+        </div>
+        <div class="why-feature fade-up delay-4">
+          <div class="why-feature-num">05</div>
+          <div class="why-feature-title">Premium Ingredients</div>
+          <div class="why-feature-desc">Top-grade proteins and fresh produce. We don't cut corners.</div>
+        </div>
+        <div class="why-feature fade-up delay-5">
+          <div class="why-feature-num">06</div>
+          <div class="why-feature-title">Memorable Vibe</div>
+          <div class="why-feature-desc">The aroma, the sizzle, the smoke — we make your event unforgettable.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================
+     GALLERY
+============================================================ -->
+<section id="gallery" class="section-pad" aria-label="Photo gallery">
+  <div class="container-wide">
+    <div class="gallery-header">
+      <span class="label-tag fade-up">The Experience</span>
+      <h2 class="h-section gallery-heading fade-up delay-1">Live From The Grill</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item g1 fade-up">
+        <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=70"
+             alt="Brisket sliced on cutting board" loading="lazy" />
+        <div class="gallery-item-overlay"><span class="gallery-caption">Smoked Brisket</span></div>
+      </div>
+      <div class="gallery-item g2 fade-up delay-1">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=70"
+             alt="Grilling over open flames" loading="lazy" />
+        <div class="gallery-item-overlay"><span class="gallery-caption">Live Fire</span></div>
+      </div>
+      <div class="gallery-item g3 fade-up delay-2">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=70"
+             alt="Food served at event" loading="lazy" />
+        <div class="gallery-item-overlay"><span class="gallery-caption">Fresh Served</span></div>
+      </div>
+      <div class="gallery-item g4 fade-up delay-1">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=70"
+             alt="Burgers on the grill" loading="lazy" />
+        <div class="gallery-item-overlay"><span class="gallery-caption">Smash Burgers</span></div>
+      </div>
+      <div class="gallery-item g5 fade-up delay-2">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=70"
+             alt="Grill with sausages" loading="lazy" />
+        <div class="gallery-item-overlay"><span class="gallery-caption">Sausage & Peppers</span></div>
+      </div>
+      <div class="gallery-item g6 fade-up">
+        <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=70"
+             alt="Mobile grill setup at event" loading="lazy" />
+        <div class="gallery-item-overlay"><span class="gallery-caption">On-Site Setup</span></div>
+      </div>
+      <div class="gallery-item g7 fade-up delay-1">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=70"
+             alt="Event crowd enjoying food" loading="lazy" />
+        <div class="gallery-item-overlay"><span class="gallery-caption">Happy Guests</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================
+     CONTACT / BOOKING
+============================================================ -->
+<section id="contact" class="section-pad" aria-label="Contact and booking">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="label-tag fade-up">Let's Make It Happen</span>
+        <h2 class="h-section contact-heading fade-up delay-1">Book Your<br /><span class="text-ember">Event</span></h2>
+        <p class="contact-tagline fade-up delay-2">
+          Ready to bring the live-fire experience to your next event? Fill out the form or reach out directly. We'll get back to you within 24 hours with availability and a custom quote.
+        </p>
+
+        <div class="contact-details fade-up delay-2">
+          <div class="contact-detail">
+            <div class="detail-icon" aria-hidden="true">📞</div>
+            <div class="detail-info">
+              <small>Phone</small>
+              <span>(732) 555-0198</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="detail-icon" aria-hidden="true">✉️</div>
+            <div class="detail-info">
+              <small>Email</small>
+              <span>book@topshelfgrill.com</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="detail-icon" aria-hidden="true">📍</div>
+            <div class="detail-info">
+              <small>Service Area</small>
+              <span>New Jersey & Surrounding Areas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up delay-3">
+          <a href="tel:7325550198" class="btn btn-outline">Call Us Now</a>
+        </div>
+      </div>
+
+      <!-- Booking Form
+           SECURITY NOTES:
+           - Frontend: required fields, email/phone format validation, honeypot anti-spam
+           - Backend: must implement HTTPS, server-side validation, input sanitization, CSRF protection
+      -->
+      <div class="booking-form fade-up delay-1">
+        <div class="form-title">Request a Booking / Quote</div>
+
+        <form id="booking-form" novalidate autocomplete="on">
+          <!-- Honeypot (anti-spam: hidden from humans, bots fill this) -->
+          <div class="honeypot" aria-hidden="true">
+            <label for="hp-field">Leave this empty</label>
+            <input type="text" id="hp-field" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="f-name">Full Name <span style="color:var(--ember)">*</span></label>
+              <input class="form-input" id="f-name" name="name" type="text"
+                     placeholder="Jane Smith" required autocomplete="name" />
+              <span class="form-error-msg" id="err-name">Please enter your name.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-phone">Phone Number <span style="color:var(--ember)">*</span></label>
+              <input class="form-input" id="f-phone" name="phone" type="tel"
+                     placeholder="(555) 123-4567" required autocomplete="tel" />
+              <span class="form-error-msg" id="err-phone">Please enter a valid phone number.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-email">Email Address <span style="color:var(--ember)">*</span></label>
+            <input class="form-input" id="f-email" name="email" type="email"
+                   placeholder="you@example.com" required autocomplete="email" />
+            <span class="form-error-msg" id="err-email">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="f-event-type">Event Type <span style="color:var(--ember)">*</span></label>
+              <select class="form-select" id="f-event-type" name="event_type" required>
+                <option value="" disabled selected>Select event type</option>
+                <option value="private-party">Private Party</option>
+                <option value="corporate">Corporate Event</option>
+                <option value="wedding">Wedding</option>
+                <option value="tailgate">Tailgate</option>
+                <option value="birthday">Birthday</option>
+                <option value="graduation">Graduation</option>
+                <option value="festival">Festival / Block Party</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="form-error-msg" id="err-event">Please select an event type.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-date">Event Date <span style="color:var(--ember)">*</span></label>
+              <input class="form-input" id="f-date" name="event_date" type="date" required />
+              <span class="form-error-msg" id="err-date">Please select an event date.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-guests">Estimated Guest Count</label>
+            <input class="form-input" id="f-guests" name="guests" type="number"
+                   placeholder="e.g. 75" min="1" max="5000" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-message">Tell Us About Your Event</label>
+            <textarea class="form-textarea" id="f-message" name="message"
+                      placeholder="Location, specific menu requests, any details that help us plan..."></textarea>
+          </div>
+
+          <div class="form-privacy" role="note">
+            <span>🔒 Privacy:</span> Your information is kept private and used only for booking purposes. We will never share or sell your data.
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-fire btn-lg" id="btn-book">Request Booking</button>
+            <button type="button" class="btn btn-ghost btn-lg" id="btn-quote" onclick="handleQuote()">Get a Quote</button>
+          </div>
+        </form>
+
+        <div class="form-success" id="form-success" role="alert" aria-live="polite">
+          <h3>🔥 Request Received!</h3>
+          <p>Thanks — we'll reach out within 24 hours with availability and your custom quote. Time to get that grill fired up.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer id="footer" aria-label="Footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">Top Shelf <span>Specialty Grill</span></div>
+        <p class="footer-brand-desc">Premium mobile catering. Live-fire grilling. Unforgettable event experiences. We bring the grill — and the show — to you.</p>
+        <a href="#contact" class="btn btn-fire">Book Now</a>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:7325550198">(732) 555-0198</a></li>
+          <li><a href="mailto:book@topshelfgrill.com">book@topshelfgrill.com</a></li>
+          <li><span style="color:var(--steel);font-size:.85rem">New Jersey & Surrounding Areas</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Top Shelf Specialty Grill. All rights reserved.</div>
+      <div class="footer-tagline">🔥 We Bring the Grill to You</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ============================================================
+     EMBER / FIRE PARTICLE SYSTEM
+  ============================================================ */
+  (function() {
+    const canvas = document.getElementById('ember-canvas');
+    const ctx    = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const PARTICLE_COUNT = 55;
+    const particles = [];
+
+    function randomRange(a, b) { return a + Math.random() * (b - a); }
+
+    class Ember {
+      constructor() { this.reset(); }
+      reset() {
+        this.x    = randomRange(0, canvas.width);
+        this.y    = canvas.height + randomRange(10, 40);
+        this.r    = randomRange(1, 3.5);
+        this.vx   = randomRange(-0.5, 0.5);
+        this.vy   = -randomRange(0.6, 1.6);
+        this.life = 1;
+        this.decay= randomRange(0.003, 0.009);
+        this.hue  = randomRange(12, 36);
+      }
+      update() {
+        this.x    += this.vx + Math.sin(this.y * 0.015) * 0.3;
+        this.y    += this.vy;
+        this.life -= this.decay;
+        if (this.life <= 0 || this.y < -20) this.reset();
+      }
+      draw() {
+        const a = Math.max(0, this.life * 0.65);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 100%, 60%, ${a})`;
+        ctx.shadowBlur  = 8;
+        ctx.shadowColor = `hsla(${this.hue}, 100%, 55%, ${a})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const e = new Ember();
+      e.y = randomRange(0, canvas.height); // scatter initially
+      particles.push(e);
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.shadowBlur = 0;
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  })();
+
+  /* ============================================================
+     STICKY NAV
+  ============================================================ */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ============================================================
+     MOBILE MENU
+  ============================================================ */
+  const burger    = document.getElementById('nav-burger');
+  const mobileNav = document.getElementById('nav-mobile');
+
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    burger.setAttribute('aria-expanded', isOpen);
+    mobileNav.setAttribute('aria-hidden', !isOpen);
+    if (isOpen) {
+      mobileNav.style.display = 'flex';
+      requestAnimationFrame(() => mobileNav.classList.add('open'));
+    } else {
+      mobileNav.classList.remove('open');
+      setTimeout(() => { mobileNav.style.display = ''; }, 300);
+    }
+  });
+
+  function closeMobileMenu() {
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+    mobileNav.classList.remove('open');
+    mobileNav.setAttribute('aria-hidden', true);
+    setTimeout(() => { mobileNav.style.display = ''; }, 300);
+  }
+
+  /* ============================================================
+     SCROLL FADE-IN ANIMATIONS
+  ============================================================ */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ============================================================
+     MENU TABS
+  ============================================================ */
+  const tabs   = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(p => p.classList.remove('active'));
+
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      const panel = document.getElementById('tab-' + target);
+      if (panel) {
+        panel.classList.add('active');
+        // Re-trigger animations for cards in the new tab
+        panel.querySelectorAll('.fade-up').forEach(el => {
+          el.classList.remove('visible');
+          observer.observe(el);
+        });
+      }
+    });
+  });
+
+  /* ============================================================
+     FORM VALIDATION & SUBMISSION
+     Security: required, email format, phone format, honeypot check
+     Note: Backend must enforce HTTPS, server-side validation,
+           SQL injection prevention, CSRF tokens, and rate limiting.
+  ============================================================ */
+  const form = document.getElementById('booking-form');
+
+  /**
+   * Sanitize string input (prevent basic script injection)
+   * Real sanitization must happen server-side.
+   */
+  function sanitize(str) {
+    const div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+
+  function validateEmail(email) {
+    // RFC-compliant basic regex
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  }
+
+  function validatePhone(phone) {
+    // Accepts formats like (555) 123-4567, 555-123-4567, +15551234567, etc.
+    return /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(phone.replace(/\s/g, ''));
+  }
+
+  function setError(fieldId, errId, show) {
+    const field = document.getElementById(fieldId);
+    const msg   = document.getElementById(errId);
+    if (show) {
+      field.classList.add('error');
+      msg.classList.add('show');
+    } else {
+      field.classList.remove('error');
+      msg.classList.remove('show');
+    }
+  }
+
+  function validateForm() {
+    let valid = true;
+
+    const name  = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const etype = document.getElementById('f-event-type').value;
+    const date  = document.getElementById('f-date').value;
+
+    // Honeypot check (anti-bot: if filled, silently reject)
+    const honeypot = document.getElementById('hp-field').value;
+    if (honeypot) {
+      // Silently pretend it worked
+      return false;
+    }
+
+    if (!name || name.length < 2) {
+      setError('f-name', 'err-name', true); valid = false;
+    } else { setError('f-name', 'err-name', false); }
+
+    if (!validatePhone(phone)) {
+      setError('f-phone', 'err-phone', true); valid = false;
+    } else { setError('f-phone', 'err-phone', false); }
+
+    if (!validateEmail(email)) {
+      setError('f-email', 'err-email', true); valid = false;
+    } else { setError('f-email', 'err-email', false); }
+
+    if (!etype) {
+      setError('f-event-type', 'err-event', true); valid = false;
+    } else { setError('f-event-type', 'err-event', false); }
+
+    if (!date) {
+      setError('f-date', 'err-date', true); valid = false;
+    } else { setError('f-date', 'err-date', false); }
+
+    return valid;
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!validateForm()) return;
+
+    // Sanitize all inputs before display / sending
+    const payload = {
+      name:       sanitize(document.getElementById('f-name').value.trim()),
+      phone:      sanitize(document.getElementById('f-phone').value.trim()),
+      email:      sanitize(document.getElementById('f-email').value.trim()),
+      event_type: sanitize(document.getElementById('f-event-type').value),
+      event_date: sanitize(document.getElementById('f-date').value),
+      guests:     sanitize(document.getElementById('f-guests').value),
+      message:    sanitize(document.getElementById('f-message').value.trim()),
+    };
+
+    // In production, send payload to backend via fetch() with HTTPS.
+    // e.g. fetch('/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+
+    console.log('Booking request:', payload); // Dev only — remove in production
+
+    // Show success state
+    form.style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+  });
+
+  function handleQuote() {
+    // Same as booking — scroll to form and flag as quote type
+    document.getElementById('f-event-type').value = '';
+    document.getElementById('f-message').placeholder = 'Tell us about your event and we\'ll prepare a custom quote...';
+    document.getElementById('f-message').focus();
+  }
+
+  /* ============================================================
+     LIVE FORM FIELD VALIDATION (on blur)
+  ============================================================ */
+  document.getElementById('f-name').addEventListener('blur', function() {
+    if (this.value.trim().length < 2) setError('f-name','err-name', true);
+    else setError('f-name','err-name', false);
+  });
+  document.getElementById('f-email').addEventListener('blur', function() {
+    if (!validateEmail(this.value.trim())) setError('f-email','err-email', true);
+    else setError('f-email','err-email', false);
+  });
+  document.getElementById('f-phone').addEventListener('blur', function() {
+    if (!validatePhone(this.value.trim())) setError('f-phone','err-phone', true);
+    else setError('f-phone','err-phone', false);
+  });
+
+  /* ============================================================
+     SET MIN DATE TO TODAY FOR DATE PICKER
+  ============================================================ */
+  const datePicker = document.getElementById('f-date');
+  const today = new Date().toISOString().split('T')[0];
+  datePicker.setAttribute('min', today);
+
+</script>
+
+</body>
+</html>
